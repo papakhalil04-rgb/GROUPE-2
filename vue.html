@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mon petit budget : application web hors ligne pour suivre les dépenses mensuelles d'un étudiant (version Vue.js 3).">
+  <title>Mon petit budget — Bonus Vue.js 3</title>
+
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/vue.global.prod.js" defer></script>
+  <script src="js/vue-app.js" defer></script>
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#contenu">Aller au contenu principal</a>
+
+  <header>
+    <nav class="navbar navbar-expand-md navbar-dark bg-primary" aria-label="Navigation principale">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#tableauDeBord">
+          <img src="img/logo.svg" alt="Logo Mon petit budget" width="36" height="36">
+          <span>Mon petit budget</span>
+        </a>
+
+        <ul class="navbar-nav ms-auto align-items-md-center gap-1">
+          <li class="nav-item">
+            <a class="nav-link" href="#tableauDeBord">Tableau de bord</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#depenses">Dépenses</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#ajouter">Ajouter</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">
+              Application <span class="badge bg-light text-primary ms-1">Vanilla</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenu" class="container py-4 py-lg-5">
+    <div id="app">
+      <!-- En-tête de l'application -->
+      <header class="mb-4 mb-lg-5">
+        <p class="text-primary fw-semibold text-uppercase small mb-2">Bonus Vue.js 3</p>
+        <h1 class="display-6 fw-bold mb-2">Mon petit budget</h1>
+        <p class="lead text-muted mb-0">
+          Notez vos dépenses, suivez votre budget et sachez à tout moment combien il vous reste.
+        </p>
+      </header>
+
+      <!-- Tableau de bord : statistiques et budget -->
+      <section id="tableauDeBord" class="mb-5" aria-labelledby="titreTableauDeBord">
+        <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-3">
+          <div>
+            <p class="text-primary fw-semibold text-uppercase small mb-1">Vue d'ensemble</p>
+            <h2 id="titreTableauDeBord" class="h3 mb-0">Tableau de bord</h2>
+          </div>
+          <p class="text-muted small mb-0">
+            Statistiques calculées sur toutes les dépenses, quel que soit le filtre d'affichage.
+          </p>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3 class="h6 card-title text-muted text-uppercase mb-2">Budget du mois</h3>
+                <p class="fs-4 fw-bold mb-0" id="budgetAffiche">{{ formaterFcfa(budget) }}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3 class="h6 card-title text-muted text-uppercase mb-2">Total dépensé</h3>
+                <p class="fs-4 fw-bold mb-0" id="totalDepenses">{{ formaterFcfa(total()) }}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card h-100" id="carteSolde" :class="{ 'solde-negatif': solde() < 0 }">
+              <div class="card-body">
+                <h3 class="h6 card-title text-muted text-uppercase mb-2">Solde restant</h3>
+                <p class="fs-4 fw-bold mb-1" id="solde">{{ formaterFcfa(solde()) }}</p>
+                <p v-if="solde() < 0" class="badge bg-danger mb-0" id="etatSolde">Solde négatif</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3 class="h6 card-title text-muted text-uppercase mb-2">Plus grosse dépense</h3>
+                <p class="fs-4 fw-bold mb-0" id="plusGrosseDepense">
+                  {{ plusGrosseDepense() > 0 ? formaterFcfa(plusGrosseDepense()) : "Aucune dépense" }}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mise à jour du budget mensuel -->
+        <div class="card">
+          <div class="card-body">
+            <h3 class="h5 card-title mb-1">Ajuster le budget du mois</h3>
+            <p class="text-muted small mb-3">
+              Saisissez votre budget mensuel en FCFA. Le solde est recalculé immédiatement.
+            </p>
+
+            <form id="formBudget" class="row g-2 align-items-end" @submit.prevent="mettreAJourBudget">
+              <div class="col-12 col-sm-7">
+                <label for="champBudget" class="form-label">Budget mensuel (FCFA)</label>
+                <input
+                  type="number"
+                  id="champBudget"
+                  class="form-control"
+                  step="1"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  placeholder="Ex. : 60000"
+                  v-model="budgetSaisi"
+                  :class="{ invalide: erreurBudget }"
+                  aria-describedby="aideBudget"
+                >
+                <p v-if="erreurBudget" id="erreurBudget" class="erreur small mt-1 mb-0" role="alert">
+                  {{ erreurBudget }}
+                </p>
+              </div>
+              <div class="col-12 col-sm-5">
+                <button type="submit" class="btn btn-primary w-100">Mettre à jour</button>
+              </div>
+            </form>
+
+            <p id="aideBudget" class="form-text mt-2 mb-0">
+              Saisissez un nombre entier supérieur ou égal à 0. Le budget est conservé après rechargement.
+            </p>
+            <div v-if="messageBudget" id="messageBudget" class="alert alert-success mt-3 mb-0" role="status" aria-live="polite">
+              {{ messageBudget }}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Liste des dépenses, filtre et réinitialisation -->
+      <section id="depenses" class="mb-5" aria-labelledby="titreDepenses">
+        <div class="mb-3">
+          <p class="text-primary fw-semibold text-uppercase small mb-1">Suivi</p>
+          <h2 id="titreDepenses" class="h3 mb-1">Mes dépenses</h2>
+          <p class="text-muted mb-0">
+            Filtrez l'affichage par catégorie. Le total, le solde et la plus grosse dépense
+            restent calculés sur l'ensemble des dépenses.
+          </p>
+        </div>
+
+        <div class="row g-3 align-items-end mb-3">
+          <div class="col-12 col-md-8">
+            <label for="filtreCategorie" class="form-label">Filtrer par catégorie</label>
+            <select id="filtreCategorie" class="form-select" v-model="filtre">
+              <option value="Toutes">Toutes</option>
+              <option value="Nourriture">Nourriture</option>
+              <option value="Déplacement">Déplacement</option>
+              <option value="Études">Études</option>
+              <option value="Téléphone/Internet">Téléphone/Internet</option>
+              <option value="Santé">Santé</option>
+              <option value="Loisirs">Loisirs</option>
+              <option value="Autres">Autres</option>
+            </select>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <button type="button" id="btnReinitialiser" class="btn btn-outline-danger w-100" @click="reinitialiser">
+              Réinitialiser les données
+            </button>
+          </div>
+        </div>
+
+        <div v-if="messageReset" id="messageReset" class="alert alert-success" role="status" aria-live="polite">
+          {{ messageReset }}
+        </div>
+
+        <div class="mb-3">
+          <p id="compteurDepenses" class="text-muted mb-0" role="status" aria-live="polite">
+            {{ nombreAffiche() }} {{ nombreAffiche() === 1 ? "dépense" : "dépenses" }}
+          </p>
+        </div>
+
+        <!-- État vide et liste rendue par v-for -->
+        <p v-if="depensesAffichees().length === 0" id="messageListe" class="alert alert-info mb-0" role="status" aria-live="polite">
+          {{ filtre === "Toutes" ? "Aucune dépense enregistrée." : "Aucune dépense dans cette catégorie." }}
+        </p>
+
+        <div v-else id="listeDepenses" class="row g-3">
+          <div class="col-12 col-md-6" v-for="(depense, index) in depensesAffichees()" :key="index">
+            <article class="card h-100">
+              <div class="card-body">
+                <h3 class="h5 card-title">{{ depense.libelle }}</h3>
+                <p class="fs-5 fw-bold mb-2">{{ formaterFcfa(depense.montant) }}</p>
+                <p class="small text-muted mb-0">
+                  {{ depense.categorie }} · jour {{ depense.jour }} · {{ depense.moyen }}
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Formulaire d'ajout d'une dépense -->
+      <section id="ajouter" class="mb-4" aria-labelledby="titreAjouter">
+        <div class="mb-3">
+          <p class="text-primary fw-semibold text-uppercase small mb-1">Nouvelle ligne</p>
+          <h2 id="titreAjouter" class="h3 mb-1">Ajouter une dépense</h2>
+          <p class="text-muted mb-0">
+            Renseignez les cinq champs ci-dessous. La dépense est ajoutée à la fin de la liste
+            et enregistrée dans votre navigateur.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <form id="formDepense" class="row g-3" @submit.prevent="ajouterDepense">
+              <div class="col-12 col-md-6">
+                <label for="libelle" class="form-label">
+                  Libellé <span class="text-danger" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="libelle"
+                  class="form-control"
+                  required
+                  minlength="3"
+                  maxlength="40"
+                  autocomplete="off"
+                  placeholder="Ex. : Recharge transport"
+                  v-model="libelle"
+                  :class="{ invalide: champInvalide === 'libelle' }"
+                >
+                <p class="form-text mt-1 mb-0">Entre 3 et 40 caractères.</p>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="categorie" class="form-label">
+                  Catégorie <span class="text-danger" aria-hidden="true">*</span>
+                </label>
+                <select
+                  id="categorie"
+                  class="form-select"
+                  required
+                  v-model="categorie"
+                  :class="{ invalide: champInvalide === 'categorie' }"
+                >
+                  <option value="Nourriture">Nourriture</option>
+                  <option value="Déplacement">Déplacement</option>
+                  <option value="Études">Études</option>
+                  <option value="Téléphone/Internet">Téléphone/Internet</option>
+                  <option value="Santé">Santé</option>
+                  <option value="Loisirs">Loisirs</option>
+                  <option value="Autres">Autres</option>
+                </select>
+              </div>
+
+              <div class="col-12 col-md-4">
+                <label for="montant" class="form-label">
+                  Montant (FCFA) <span class="text-danger" aria-hidden="true">*</span>
+                </label>
+                <!-- min="0" est volontaire : le montant 0 est refusé par la validation JavaScript. -->
+                <input
+                  type="number"
+                  id="montant"
+                  class="form-control"
+                  required
+                  min="0"
+                  step="1"
+                  inputmode="numeric"
+                  placeholder="Ex. : 1500"
+                  v-model="montant"
+                  :class="{ invalide: champInvalide === 'montant' }"
+                >
+                <p class="form-text mt-1 mb-0">Nombre strictement positif.</p>
+              </div>
+
+              <div class="col-12 col-md-4">
+                <label for="jour" class="form-label">
+                  Jour du mois <span class="text-danger" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="number"
+                  id="jour"
+                  class="form-control"
+                  required
+                  min="1"
+                  max="31"
+                  step="1"
+                  inputmode="numeric"
+                  placeholder="1 à 31"
+                  v-model="jour"
+                  :class="{ invalide: champInvalide === 'jour' }"
+                >
+                <p class="form-text mt-1 mb-0">Entre 1 et 31.</p>
+              </div>
+
+              <div class="col-12 col-md-4">
+                <label for="moyen" class="form-label">
+                  Moyen de paiement <span class="text-danger" aria-hidden="true">*</span>
+                </label>
+                <select
+                  id="moyen"
+                  class="form-select"
+                  required
+                  v-model="moyen"
+                  :class="{ invalide: champInvalide === 'moyen' }"
+                >
+                  <option value="Espèces">Espèces</option>
+                  <option value="Wave">Wave</option>
+                  <option value="Orange Money">Orange Money</option>
+                </select>
+              </div>
+
+              <div class="col-12">
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                  <button type="submit" class="btn btn-success px-4">Ajouter la dépense</button>
+                  <span class="form-text mb-0">Les champs marqués d'un astérisque sont obligatoires.</span>
+                </div>
+              </div>
+            </form>
+
+            <div v-if="messageErreur" id="messageDepenseErreur" class="alert alert-danger mt-3 mb-0" role="alert">
+              {{ messageErreur }}
+            </div>
+            <div v-if="messageSucces" id="messageDepense" class="alert alert-success mt-3 mb-0" role="status" aria-live="polite">
+              {{ messageSucces }}
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="py-4 mt-5 border-top">
+    <div class="container">
+      <p class="small text-muted mb-1">
+        Mon petit budget — Projet PICC 2, LPGI 2, CFPP / Université Gaston Berger de Saint-Louis, 2026–2027.
+      </p>
+      <p class="small text-muted mb-0">
+        Vos données restent sur cet appareil.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="titreLogo">
+  <title id="titreLogo">Mon petit budget</title>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#0d6efd"/>
+  <rect x="11" y="22" width="42" height="28" rx="7" fill="#ffffff"/>
+  <rect x="42" y="31" width="12" height="9" rx="4.5" fill="#0d6efd"/>
+  <circle cx="47" cy="35.5" r="2" fill="#ffc107"/>
+  <circle cx="45" cy="18" r="8.5" fill="#ffc107" stroke="#0d6efd" stroke-width="2.5"/>
+  <path d="M45 13.5v9M41.5 15.5h7M41.5 18.5h6" fill="none" stroke="#0d6efd" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

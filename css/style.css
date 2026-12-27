@@ -1,0 +1,130 @@
+/* =========================================================
+   Mon petit budget — styles communs (index.html et vue.html)
+   Complète Bootstrap 5 ; aucune ressource externe.
+   ========================================================= */
+
+/* ---------- Structure générale de la page ---------- */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f5f7fb;
+  color: #212529;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+footer {
+  flex-shrink: 0;
+  background-color: #ffffff;
+}
+
+/* ---------- Barre de navigation ---------- */
+.navbar {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  box-shadow: 0 2px 8px rgba(13, 38, 76, 0.12);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* Le logo est bleu comme la barre : un fond blanc le détache. */
+.navbar-brand img {
+  background-color: #ffffff;
+  border-radius: 0.5rem;
+  padding: 2px;
+}
+
+.navbar .navbar-nav {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.navbar-dark .navbar-nav .nav-link {
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-dark .navbar-nav .nav-link:focus {
+  color: #ffffff;
+}
+
+/* ---------- Titres et cartes ---------- */
+h1,
+h2 {
+  letter-spacing: -0.01em;
+}
+
+.card {
+  border-color: #e3e7ee;
+  border-radius: 0.75rem;
+}
+
+main .card {
+  box-shadow: 0 2px 8px rgba(16, 24, 40, 0.05);
+}
+
+#listeDepenses .card {
+  height: 100%;
+}
+
+/* ---------- Solde négatif (classe ajoutée par JavaScript) ---------- */
+.card.solde-negatif {
+  border-color: #dc3545;
+  background-color: #fff5f5;
+  box-shadow: 0 2px 8px rgba(220, 53, 69, 0.15);
+}
+
+.solde-negatif #solde {
+  color: #b02a37;
+}
+
+/* ---------- Messages d'erreur et champs invalides ---------- */
+.erreur {
+  color: #b02a37;
+  font-weight: 500;
+}
+
+.invalide {
+  border-color: #dc3545 !important;
+}
+
+.invalide:focus {
+  border-color: #dc3545 !important;
+  box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.2);
+}
+
+.alert {
+  border-radius: 0.5rem;
+}
+
+/* ---------- Accessibilité : focus clavier visible ---------- */
+a:focus-visible,
+.btn:focus-visible {
+  outline: 3px solid #ffc107;
+  outline-offset: 2px;
+}
+
+/* ---------- Adaptation aux petits écrans ---------- */
+@media (max-width: 767.98px) {
+  .navbar-brand {
+    font-size: 1.05rem;
+  }
+
+  .navbar-dark .navbar-nav {
+    width: 100%;
+    margin-top: 0.5rem;
+    padding-left: 0;
+  }
+
+  .navbar-dark .navbar-nav .nav-link {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+}
