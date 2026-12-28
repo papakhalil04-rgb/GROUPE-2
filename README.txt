@@ -1,7 +1,7 @@
 MON PETIT BUDGET
 Projet PICC 2 - LPGI 2 - CFPP / UGB - 2026-2027
 Sujet 5 : Mon petit budget
-Groupe-3
+Groupe-2
 
 
 ==================================================
@@ -190,11 +190,13 @@ Aucun probleme particulier n'a ete constate apres les tests effectues.
 
 Chaque membre du groupe a participe a la realisation du projet en prenant en charge une partie du travail.
 
-- Papa Ibrahima Seck : developpement de la partie JavaScript Vanilla, notamment les donnees, l'affichage des depenses, les statistiques, la validation des formulaires, la sauvegarde et la reinitialisation. Il a egalement effectue les tests lies a cette partie.
+- Papa Ibrahima Seck : developpement de la partie JavaScript , notamment les donnees, l'affichage des depenses, les statistiques, la validation des formulaires, la sauvegarde et la reinitialisation. Il a egalement effectue les tests lies a cette partie.
 
 - Mamadou Var : realisation de la structure HTML, du design avec Bootstrap et CSS, du logo et de l'adaptation de l'application aux differents ecrans. Il s'est egalement occupe des tests d'affichage et de l'accessibilite.
 
 - Ndeye Gnagna Niang : realisation de la version bonus avec Vue.js 3, notamment les fichiers vue.html et js/vue-app.js. Elle a egalement prepare le README, teste cette version et verifie l'archive du projet.
+
+- Ensemble nous avons utilisé GitHUb pour partager le code du projet, suivre les modifications et rassembler le travail des trois membres du groupe.
 
 Enfin, les trois membres ont participe a la relecture et aux tests de l'ensemble de l'application.
 
