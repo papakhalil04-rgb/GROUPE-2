@@ -1,11 +1,11 @@
 MON PETIT BUDGET
 Projet PICC 2 - LPGI 2 - CFPP / UGB - 2026-2027
 Sujet 5 : Mon petit budget
-Groupe-2
+Groupe 2
 
 
 ==================================================
-1. MEMBRES DU GROUPE
+1. LES MEMBRES DU GROUPE
 ==================================================
 
 - Ndeye Gnagna Niang
@@ -14,214 +14,207 @@ Groupe-2
 
 
 ==================================================
-2. PRESENTATION DU PROJET
+2. NOTRE PROJET
 ==================================================
 
-Mon petit budget est une application web qui permet aux etudiants de suivre leurs depenses chaque mois et de mieux gerer leur budget.
+Pour ce projet, nous avons choisi le sujet 5 « Mon petit budget ». L'idée
+est de faire une petite application web qui aide un étudiant à suivre ses
+dépenses du mois et à voir combien il lui reste.
 
-L'application fonctionne directement dans le navigateur, sans connexion Internet, sans serveur, sans base de donnees et sans installation.
+On a fait le choix de ne pas utiliser de serveur ni de base de données.
+L'application s'ouvre directement dans le navigateur et marche même sans
+connexion Internet. Il n'y a rien à installer.
 
-Le projet comprend deux pages :
+Le projet est composé de deux pages :
 
-- index.html : l'application principale, qui repond aux exigences E1 a E8 ainsi qu'aux demandes specifiques du sujet 5.
-- vue.html : une deuxieme version de l'application, realisee avec Vue.js 3 a titre de bonus.
+- index.html : c'est la version principale de l'application, celle qui
+  contient toutes les fonctionnalités demandées dans le sujet.
+- vue.html : c'est une deuxième version qu'on a faite en plus, avec
+  Vue.js 3, pour le bonus.
 
 
 ==================================================
-3. CONTENU DU DOSSIER
+3. CE QUE CONTIENT LE DOSSIER
 ==================================================
 
-Voici les differents fichiers et dossiers du projet :
+Voici les fichiers du projet :
 
 - index.html
 - vue.html
 - README.txt
 
-Dossier css/
+Le dossier css contient :
 - bootstrap.min.css
 - style.css
 
-Dossier js/
+Le dossier js contient :
 - script.js
 - vue.global.prod.js
 - vue-app.js
 
-Dossier img/
+Le dossier img contient :
 - logo.svg
 
 
 ==================================================
-4. COMMENT LANCER LE PROJET
+4. COMMENT OUVRIR LE PROJET
 ==================================================
 
-Pour utiliser l'application, il suffit de suivre ces etapes :
+1. Décompresser l'archive du projet.
+2. Ouvrir index.html avec un navigateur récent (Chrome, Edge ou Firefox).
+3. Pour voir la version bonus, ouvrir vue.html ou cliquer sur « Démo Vue ».
 
-1. Decompresser le dossier du projet.
-2. Ouvrir le fichier index.html avec un navigateur recent (Chrome, Edge ou Firefox).
-3. Pour decouvrir la version bonus, ouvrir vue.html ou cliquer sur le bouton "Demo Vue".
-
-Aucune installation supplementaire n'est necessaire.
+Il n'y a aucune installation à faire.
 
 
 ==================================================
-5. DONNEES DE DEPART
+5. LES DONNÉES DE DÉPART
 ==================================================
 
-L'application contient deja quelques depenses pour permettre de tester ses differentes fonctionnalites.
+Au départ, l'application contient déjà des dépenses pour qu'on puisse
+tester tout de suite les différentes fonctionnalités.
 
-Voici les valeurs de depart :
-
-- 10 depenses reparties dans 6 categories.
-- 3 moyens de paiement differents.
-- Budget initial : 60 000 FCFA.
-- Total des depenses : 23 200 FCFA.
+- 10 dépenses dans 6 catégories différentes.
+- 3 moyens de paiement : Espèces, Wave et Orange Money.
+- Budget de départ : 60 000 FCFA.
+- Total des dépenses : 23 200 FCFA.
 - Solde restant : 36 800 FCFA.
-- Plus grosse depense : 5 000 FCFA.
+- Plus grosse dépense : 5 000 FCFA.
 
-La categorie "Autres" est volontairement laissee vide pour verifier le fonctionnement du filtre lorsqu'aucune depense ne correspond au choix effectue.
-
-
-==================================================
-6. FONCTIONNALITES REALISEES
-==================================================
-
-6.1. Application principale - index.html
-
-L'application principale regroupe les fonctionnalites suivantes :
-
-- E1 : creation d'un tableau contenant 10 depenses. Chaque depense possede 5 informations : libelle, categorie, montant, jour et moyen de paiement.
-
-- E2 : affichage des depenses avec la fonction afficher(), une boucle for et les methodes createElement(), textContent et append(). Chaque depense affiche au moins 3 informations.
-
-- E3 : calcul automatique du montant total depense, du solde restant et de la depense la plus elevee.
-
-- E4 : possibilite de filtrer les depenses par categorie grace a une liste deroulante. Le choix "Toutes" permet d'afficher toutes les depenses.
-
-- E5 : ajout de nouvelles depenses a l'aide d'un formulaire contenant 5 champs. Les nouvelles depenses sont ajoutees au tableau avec push().
-
-- E6 : verification des informations saisies grace aux validations HTML et JavaScript. Un message indique si les informations sont correctes ou non. Apres un ajout reussi, un message de confirmation s'affiche et le formulaire est vide.
-
-- E7 : sauvegarde des depenses et du budget dans le localStorage. Les donnees restent disponibles meme apres avoir ferme ou actualise la page. Le bouton "Reinitialiser les donnees" permet de retrouver les valeurs de depart.
-
-- E8 : utilisation de Bootstrap 5 pour organiser les differentes parties de l'application et adapter son affichage aux telephones et aux ordinateurs.
-
-
-6.2. Fonctionnalites specifiques au sujet 5
-
-En plus des fonctionnalites precedentes, nous avons ajoute :
-
-- La possibilite de modifier le budget mensuel et de conserver la nouvelle valeur apres actualisation de la page.
-- L'affichage du solde en rouge lorsqu'il devient negatif, avec le message "Solde negatif".
-
-
-6.3. Version bonus avec Vue.js 3 - vue.html
-
-Nous avons egalement realise une deuxieme version de l'application avec Vue.js 3.
-
-Elle reprend les principales fonctionnalites de la version classique, notamment :
-
-- La creation de l'application avec Vue.createApp() et son affichage dans #app.
-- L'utilisation de data pour gerer les depenses, le budget, les filtres, les champs du formulaire et les messages.
-- L'affichage des depenses avec v-for et :key.
-- La gestion des champs et du filtre avec v-model.
-- L'ajout d'une depense avec @submit.prevent et push().
-- La gestion des boutons avec @click.
-- L'affichage conditionnel avec v-if et v-else.
-- Le changement de couleur du solde grace a :class.
-
-Le filtre, les statistiques, la modification du budget, la validation, le solde negatif et la reinitialisation fonctionnent egalement sur cette version.
-
-Les deux pages sont independantes : les depenses et le budget enregistres sur l'une ne sont pas automatiquement partages avec l'autre.
+La catégorie « Autres » est vide au départ. On l'a fait exprès pour
+pouvoir tester le message qui s'affiche quand le filtre ne trouve aucune
+dépense.
 
 
 ==================================================
-7. STOCKAGE DES DONNEES
+6. CE QUE FAIT L'APPLICATION
 ==================================================
 
-L'application utilise le localStorage du navigateur pour conserver les informations saisies.
+6.1. La version principale (index.html)
 
-Les donnees sont enregistrees sous les noms suivants :
+Dans cette page, l'utilisateur peut :
+
+- voir la liste de ses dépenses ;
+- voir le total dépensé, le solde restant et la plus grosse dépense, qui
+  sont recalculés à chaque fois ;
+- filtrer les dépenses par catégorie, avec le choix « Toutes » pour tout
+  afficher ;
+- ajouter une nouvelle dépense en remplissant le formulaire ;
+- voir un message quand un champ est mal rempli ou quand la dépense est
+  bien ajoutée ;
+- changer son budget mensuel ;
+- garder ses données même après avoir fermé ou actualisé la page ;
+- revenir aux données de départ avec le bouton « Réinitialiser les données » ;
+- voir le solde passer en rouge avec la mention « Solde négatif » quand il
+  devient négatif.
+
+L'affichage s'adapte aussi aux téléphones et aux ordinateurs.
+
+6.2. La version bonus (vue.html)
+
+On a refait la même application avec Vue.js 3. On y retrouve la liste des
+dépenses, le filtre, l'ajout, la modification du budget, les messages de
+validation, le solde négatif et la réinitialisation.
+
+Les deux pages sont indépendantes. Les données enregistrées dans l'une ne
+sont pas visibles dans l'autre.
+
+
+==================================================
+7. OÙ SONT ENREGISTRÉES LES DONNÉES
+==================================================
+
+L'application utilise le localStorage du navigateur pour sauvegarder les
+informations.
 
 Pour index.html :
-- picc2_budget_depenses : contient la liste des depenses au format JSON.
-- picc2_budget_mensuel : contient le budget mensuel.
+- picc2_budget_depenses : la liste des dépenses.
+- picc2_budget_mensuel : le budget mensuel.
 
 Pour vue.html :
-- picc2_vue_depenses : contient la liste des depenses au format JSON.
-- picc2_vue_budget : contient le budget mensuel.
+- picc2_vue_depenses : la liste des dépenses.
+- picc2_vue_budget : le budget mensuel.
 
-Les donnees restent enregistrees uniquement dans le navigateur utilise. Elles ne sont pas chiffrees. Il est donc preferable de ne pas saisir de veritables informations bancaires.
-
-
-==================================================
-8. TESTS EFFECTUES
-==================================================
-
-Plusieurs tests ont ete realises pour verifier que les fonctionnalites de l'application fonctionnent correctement.
-
-Voici les resultats obtenus :
-
-- Au demarrage : 10 depenses sont affichees, avec un budget de 60 000 FCFA, un total de 23 200 FCFA, un solde de 36 800 FCFA et une depense maximale de 5 000 FCFA.
-
-- Filtrage : le choix "Nourriture" affiche 3 depenses. Le choix "Autres" affiche un message lorsqu'aucune depense n'est trouvee. Le choix "Toutes" permet de retrouver les 10 depenses.
-
-- Ajout d'une depense : apres un ajout valide, le nombre de depenses passe a 11, le total a 24 200 FCFA et le solde a 35 800 FCFA.
-
-- Validation : une depense avec un montant de 0 est refusee et un message d'erreur s'affiche.
-
-- Modification du budget : les valeurs negatives sont refusees. Avec un budget de 20 000 FCFA, le solde passe a -3 200 FCFA et le message "Solde negatif" apparait en rouge.
-
-- Sauvegarde : les depenses ajoutees et les modifications du budget sont conservees apres actualisation de la page avec F5.
-
-- Reinitialisation : le bouton permet de retrouver les 10 depenses initiales et le budget de 60 000 FCFA.
-
-- Version Vue.js : les memes tests ont ete effectues sur la page vue.html.
-
-- Affichage : l'application a ete testee sur ordinateur et sur petit ecran pour verifier son adaptation.
-
-Problemes rencontres :
-
-Aucun probleme particulier n'a ete constate apres les tests effectues.
+Les données restent sur l'ordinateur ou le téléphone utilisé. Elles ne sont
+pas chiffrées, donc il vaut mieux ne pas mettre de vraies informations
+bancaires.
 
 
 ==================================================
-9. REPARTITION DU TRAVAIL
+8. LES TESTS QU'ON A FAITS
 ==================================================
 
-Chaque membre du groupe a participe a la realisation du projet en prenant en charge une partie du travail.
+On a testé l'application plusieurs fois pour vérifier que tout marche.
 
-- Papa Ibrahima Seck : developpement de la partie JavaScript , notamment les donnees, l'affichage des depenses, les statistiques, la validation des formulaires, la sauvegarde et la reinitialisation. Il a egalement effectue les tests lies a cette partie.
+- Au départ, on a bien 10 dépenses, un budget de 60 000 FCFA, un total de
+  23 200 FCFA, un solde de 36 800 FCFA et une plus grosse dépense de
+  5 000 FCFA.
+- Avec le filtre « Nourriture », on voit 3 dépenses. Avec « Autres », le
+  message s'affiche parce qu'il n'y a rien. Avec « Toutes », on retrouve les
+  10 dépenses.
+- Quand on ajoute une dépense, le total passe à 24 200 FCFA et le solde à
+  35 800 FCFA.
+- Un montant de 0 est refusé avec un message d'erreur.
+- Un budget négatif est refusé. Avec 20 000 FCFA de budget, le solde passe
+  à -3 200 FCFA et « Solde négatif » s'affiche en rouge.
+- Après avoir actualisé la page avec F5, les dépenses ajoutées et le
+  nouveau budget sont toujours là.
+- Le bouton « Réinitialiser les données » remet bien les 10 dépenses et le
+  budget de 60 000 FCFA.
+- On a refait les mêmes tests sur la page vue.html.
+- On a aussi regardé le rendu sur ordinateur et sur petit écran.
 
-- Mamadou Var : realisation de la structure HTML, du design avec Bootstrap et CSS, du logo et de l'adaptation de l'application aux differents ecrans. Il s'est egalement occupe des tests d'affichage et de l'accessibilite.
-
-- Ndeye Gnagna Niang : realisation de la version bonus avec Vue.js 3, notamment les fichiers vue.html et js/vue-app.js. Elle a egalement prepare le README, teste cette version et verifie l'archive du projet.
-
-- Ensemble nous avons utilisé GitHUb pour partager le code du projet, suivre les modifications et rassembler le travail des trois membres du groupe.
-
-Enfin, les trois membres ont participe a la relecture et aux tests de l'ensemble de l'application.
-
-
-==================================================
-10. SOURCES ET VERSIONS UTILISEES
-==================================================
-
-Voici les principales ressources utilisees pour realiser le projet :
-
-- Donnees de depart : creees par le groupe a partir d'exemples de depenses courantes d'un etudiant. Aucune donnee personnelle reelle n'a ete utilisee. Les memes donnees sont presentes dans js/script.js et js/vue-app.js.
-
-- Bootstrap 5.3.3 : utilise pour la mise en page et le design. Nous avons utilise la version locale fournie pendant le cours.
-
-- Vue.js 3.5.44 : version de production utilisee pour la page bonus, disponible dans js/vue.global.prod.js. Documentation : https://vuejs.org/
-
-- Logo : cree par les membres du groupe et enregistre dans img/logo.svg.
-
-Aucune autre bibliotheque, aucun CDN et aucune police externe n'ont ete utilises.
+Pour l'instant, on n'a pas rencontré de problème après ces tests.
 
 
 ==================================================
-11. REMARQUES IMPORTANTES
+9. COMMENT ON S'EST PARTAGÉ LE TRAVAIL
 ==================================================
 
-- Pour retrouver les donnees de depart, cliquez sur le bouton "Reinitialiser les donnees".
-- L'application peut etre utilisee sans connexion Internet en ouvrant directement index.html ou vue.html.
-- Les donnees du localStorage dependent de la maniere dont la page est ouverte. Par exemple, les donnees enregistrees depuis http://localhost ne seront pas visibles si la page est ensuite ouverte directement avec file://.
+- Papa Ibrahima Seck s'est occupé de la partie JavaScript : les données,
+  l'affichage des dépenses, les statistiques, la validation des
+  formulaires, la sauvegarde et la réinitialisation. C'est lui qui a fait
+  les tests de cette partie.
+
+- Mamadou Var s'est occupé du HTML, du design avec Bootstrap et CSS, du
+  logo et de l'adaptation de l'application aux différents écrans. Il a
+  aussi fait les tests d'affichage et vérifié l'accessibilité.
+
+- Ndeye Gnagna Niang s'est occupée de la version bonus en Vue.js 3, donc
+  les fichiers vue.html et js/vue-app.js. Elle a aussi écrit le README,
+  testé la version bonus et vérifié l'archive du projet.
+
+- Pour travailler ensemble, on a utilisé GitHub. Ça nous a permis de
+  partager le code et de suivre les modifications de chacun.
+
+- Au final, les trois membres ont relu et testé le projet en entier.
+
+
+==================================================
+10. SOURCES ET VERSIONS
+==================================================
+
+- Les données de départ, on les a créées nous-mêmes à partir d'exemples de
+  dépenses courantes d'un étudiant. Il n'y a aucune vraie donnée
+  personnelle. Les mêmes données sont dans js/script.js et js/vue-app.js.
+- Bootstrap 5.3.3 : c'est la version locale fournie pendant le cours, dans
+  css/bootstrap.min.css.
+- Vue.js 3.5.44 : c'est la version de production utilisée pour la page
+  bonus, dans js/vue.global.prod.js.
+- Le logo a été fait par le groupe et enregistré dans img/logo.svg.
+
+On n'a utilisé aucune autre bibliothèque, aucun CDN et aucune police
+externe.
+
+
+==================================================
+11. QUELQUES REMARQUES
+==================================================
+
+- Pour revenir aux données de départ, il suffit de cliquer sur
+  « Réinitialiser les données ».
+- L'application marche sans Internet en ouvrant directement index.html ou
+  vue.html.
+- Les données enregistrées dépendent de la façon dont la page est ouverte.
+  Par exemple, ce qui est enregistré depuis http://localhost ne sera pas
+  visible si on ouvre ensuite le fichier directement en file://.
